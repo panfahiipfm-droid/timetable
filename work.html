@@ -272,6 +272,13 @@ header .stats { opacity: .9; }
   </div>
   <div class="hint" id="status" role="status"></div>
 
+  <section class="panel" id="imgPanel" hidden aria-labelledby="imgTitle">
+    <h2 id="imgTitle">รูปภาพพร้อมแล้ว</h2>
+    <p class="hint">กดปุ่มดาวน์โหลด หรือถ้าปุ่มไม่ทำงาน ให้กดค้างที่รูป (มือถือ) / คลิกขวา (คอม) แล้วเลือกบันทึกรูปภาพ</p>
+    <div class="actions" style="margin:0 0 12px"><a class="btn primary" id="imgDl" download="planner.png" style="text-decoration:none;display:inline-flex;align-items:center">ดาวน์โหลด PNG</a><button type="button" class="btn" id="imgClose">ปิด</button></div>
+    <img id="imgOut" alt="ตัวอย่างรูปภาพที่สร้าง" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px">
+  </section>
+
   <!-- ITEM FORM -->
   <section class="panel" id="itemPanel" hidden aria-labelledby="itemTitle">
     <h2 id="itemTitle">เพิ่มรายการ</h2>
@@ -396,12 +403,7 @@ header .stats { opacity: .9; }
     <div id="tList" class="stack"></div>
   </section>
 
-  <section class="panel" id="imgPanel" hidden aria-labelledby="imgTitle">
-    <h2 id="imgTitle">รูปภาพพร้อมแล้ว</h2>
-    <p class="hint">กดปุ่มดาวน์โหลด หรือถ้าปุ่มไม่ทำงาน ให้กดค้างที่รูป (มือถือ) / คลิกขวา (คอม) แล้วเลือกบันทึกรูปภาพ</p>
-    <div class="actions" style="margin:0 0 12px"><a class="btn primary" id="imgDl" download="planner.png" style="text-decoration:none;display:inline-flex;align-items:center">ดาวน์โหลด PNG</a><button type="button" class="btn" id="imgClose">ปิด</button></div>
-    <img id="imgOut" alt="ตัวอย่างรูปภาพที่สร้าง" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px">
-  </section>
+
 
 </div>
 
@@ -775,6 +777,7 @@ header .stats { opacity: .9; }
     $('sampleNote').hidden = !S.sample;
   }
   function render() {
+    if ($('imgPanel')) $('imgPanel').hidden = true; // a preview made earlier would be out of date
     renderTop();
     $('viewWeek').hidden = view !== 'week'; $('viewMonth').hidden = view !== 'month'; $('viewTasks').hidden = view !== 'tasks';
     Array.prototype.forEach.call($('tabs').children, function (b) { b.setAttribute('aria-selected', String(b.dataset.view === view)); });
@@ -1110,7 +1113,7 @@ header .stats { opacity: .9; }
     var url = c.toDataURL('image/png');
     lastImg = { name: spec[2] + '.png', canvas: c };
     $('imgOut').src = url; $('imgDl').href = url; $('imgDl').setAttribute('download', spec[2] + '.png');
-    $('imgPanel').hidden = false; $('imgPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    $('imgPanel').hidden = false; $('imgPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setStatus('สร้างรูปภาพแล้ว ดูด้านล่างของหน้า');
   }
   ['exW', 'exM', 'exT'].forEach(function (id) { $(id).addEventListener('click', exportImage); });
