@@ -249,6 +249,10 @@ header .stats { opacity: .9; }
 .task:hover { background: var(--bg); }
 .note { border-radius: 10px; }
 .chipb, .seg, .field input, .field select { border-radius: 8px; }
+.alld { display: flex; flex-direction: column; gap: 6px; padding: 8px 8px 0; }
+.adbar { width: 100%; border: 0; border-radius: 8px; border-left: 5px solid currentColor; padding: 7px 12px; text-align: left; cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.adbar .adm { font-weight: 400; font-size: 0.85rem; }
+.adbar:hover { filter: brightness(0.96); }
 </style>
 
 <div class="wrap">
@@ -625,6 +629,14 @@ header .stats { opacity: .9; }
     shown.forEach(function (p) {
       var ds = iso(p.d), isT = ds === tdy, dn = DOW[dowOf(p.d) - 1];
       html += '<div class="row' + (isT ? ' today' : '') + '"><div class="dayname"><b>' + dn.n + '</b>' + (S.set.showDates ? '<small>' + fmtDM(p.d) + '</small>' : '') + '</div><div class="dcell">';
+      var adl = p.items.filter(function (it) { return !timed(it); });
+      if (adl.length) {
+        html += '<div class="alld">';
+        adl.forEach(function (it) {
+          html += '<button type="button" class="adbar" data-edit-i="' + it.id + '" style="background:var(--c' + it.c + '-bg);color:var(--c' + it.c + '-fg)">' + esc(it.title) + ' <span class="adm">· ทั้งวัน' + (it.place ? ' · ' + esc(it.place) : '') + '</span></button>';
+        });
+        html += '</div>';
+      }
       html += '<div class="lanes" data-date="' + ds + '" style="--hours:' + hours + ';height:48px">';
       var L = layout(p.items.filter(timed));
       L.items.forEach(function (it) {
@@ -635,9 +647,6 @@ header .stats { opacity: .9; }
       });
       html += '</div>';
       var pills = '';
-      p.items.filter(function (it) { return !timed(it); }).forEach(function (it) {
-        pills += '<button type="button" class="ipill" data-edit-i="' + it.id + '" style="background:var(--c' + it.c + '-bg);color:var(--c' + it.c + '-fg)">' + esc(it.title) + ' · ทั้งวัน</button>';
-      });
       p.tasks.forEach(function (t) {
         pills += '<span class="tpill p' + t.pri + (t.done ? ' done' : '') + '"><input type="checkbox" class="tchk" data-tid="' + t.id + '"' + (t.done ? ' checked' : '') + ' aria-label="ทำเสร็จแล้ว: ' + esc(t.title) + '"><button type="button" class="tl" data-edit-t="' + t.id + '">' + esc(t.title) + (t.dueT != null ? '<small>' + fmt(t.dueT) + '</small>' : '') + '</button></span>';
       });
@@ -1012,9 +1021,9 @@ header .stats { opacity: .9; }
         var bh = 16 + tl.length * 20 + (meta ? 18 : 0) + 18;
         mh = Math.max(mh, bh); lanes = Math.max(lanes, it.lane + 1); blocks.push({ it: it, s: s, bw: bw, tl: tl, meta: meta });
       });
-      var rowH = blocks.length ? lanes * mh + (lanes - 1) * 6 + 16 : 48;
+      var ad = p.items.filter(function (it) { return !timed(it); }), adH = ad.length ? ad.length * 32 + 8 : 0;
+      var rowH = adH + (blocks.length ? lanes * mh + (lanes - 1) * 6 + 16 : (adH ? 4 : 48));
       var pills = [];
-      p.items.filter(function (it) { return !timed(it); }).forEach(function (it) { pills.push({ t: it.title + ' · ทั้งวัน', bg: 'var(--c' + it.c + '-bg)', fg: 'var(--c' + it.c + '-fg)' }); });
       p.tasks.forEach(function (t) { pills.push({ t: (t.done ? '☑ ' : '☐ ') + t.title + (t.dueT != null ? '  ' + fmt(t.dueT) : ''), bg: 'var(--p' + t.pri + '-bg)', fg: 'var(--p' + t.pri + '-fg)', done: t.done }); });
       var px = L + 8, py = 0, pr = [];
       x.font = '400 13px ' + FONT;
@@ -1027,8 +1036,14 @@ header .stats { opacity: .9; }
       x.beginPath(); x.moveTo(24, y + 0.5); x.lineTo(W - 24, y + 0.5); x.stroke();
       x.fillStyle = fg; x.font = '600 16px ' + FONT; x.fillText(DOW[dowOf(p.d) - 1].n, 36, y + 10);
       if (S.set.showDates) { x.fillStyle = mu; x.font = '400 12px ' + MONO; x.fillText(fmtDM(p.d), 36, y + 32); }
+      ad.forEach(function (it, k) {
+        var ay = y + 8 + k * 32, c = it.c;
+        rr(x, L + 2, ay, gw - 4, 26, 6, tok('--c' + c + '-bg')); rr(x, L + 2, ay, 5, 26, 2, tok('--c' + c + '-fg'));
+        x.fillStyle = tok('--c' + c + '-fg'); x.font = '600 14px ' + FONT;
+        x.fillText(fitTxt(x, it.title + ' · ทั้งวัน' + (it.place ? ' · ' + it.place : ''), gw - 30), L + 16, ay + 5);
+      });
       blocks.forEach(function (b) {
-        var bx = L + (b.s - sH * 60) / span * gw, by = y + 8 + b.it.lane * (mh + 6), c = b.it.c;
+        var bx = L + (b.s - sH * 60) / span * gw, by = y + adH + 8 + b.it.lane * (mh + 6), c = b.it.c;
         rr(x, bx, by, b.bw, mh, 4, tok('--c' + c + '-bg'));
         if (Lay.clash[b.it.id]) { x.strokeStyle = tok('--danger'); x.setLineDash([5, 4]); x.lineWidth = 2; x.strokeRect(bx + 1, by + 1, b.bw - 2, mh - 2); x.setLineDash([]); x.lineWidth = 1; }
         x.fillStyle = tok('--c' + c + '-fg'); var ty = by + 8; x.font = '600 14px ' + FONT;
