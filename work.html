@@ -272,6 +272,54 @@ header .stats { opacity: .9; }
   </div>
   <div class="hint" id="status" role="status"></div>
 
+  <!-- ITEM FORM -->
+  <section class="panel" id="itemPanel" hidden aria-labelledby="itemTitle">
+    <h2 id="itemTitle">เพิ่มรายการ</h2>
+    <div class="form">
+      <div class="field wide"><label for="iTitle">ชื่อรายการ</label><input id="iTitle" type="text" autocomplete="off" placeholder="เช่น แคลคูลัส 1, กะเช้าร้านกาแฟ, สอบกลางภาค"></div>
+      <div class="field"><label for="iCat">ประเภท</label><select id="iCat"></select></div>
+      <div class="field"><label for="iRepeat">การซ้ำ</label>
+        <select id="iRepeat"><option value="none">ไม่ซ้ำ (วันเดียว)</option><option value="weekly">ทุกสัปดาห์</option></select></div>
+      <div class="field" id="fDate"><label for="iDate">วันที่</label><input id="iDate" type="date"></div>
+      <div class="field" id="fDow"><label for="iDow">ทุกวัน</label><select id="iDow"></select></div>
+      <div class="field" id="fFrom"><label for="iFrom">ตั้งแต่วันที่ (ไม่ใส่ก็ได้)</label><input id="iFrom" type="date"></div>
+      <div class="field" id="fUntil"><label for="iUntil">ถึงวันที่ (ไม่ใส่ก็ได้)</label><input id="iUntil" type="date"></div>
+      <div class="field wide"><label class="chk"><input type="checkbox" id="iAll"> ทั้งวัน (ไม่ระบุเวลา)</label></div>
+      <div class="field" id="fSt"><label id="stLbl">เวลาเริ่ม</label><div class="tpick" role="group" aria-labelledby="stLbl"><select id="iSH" aria-label="ชั่วโมงที่เริ่ม"></select><span aria-hidden="true">:</span><select id="iSM" aria-label="นาทีที่เริ่ม"></select></div></div>
+      <div class="field" id="fEn"><label id="enLbl">เวลาเลิก</label><div class="tpick" role="group" aria-labelledby="enLbl"><select id="iEH" aria-label="ชั่วโมงที่เลิก"></select><span aria-hidden="true">:</span><select id="iEM" aria-label="นาทีที่เลิก"></select></div></div>
+      <div class="field wide" id="fDur"><span class="lbl" id="durLbl">ทำงานนานเท่าไร (แตะเพื่อตั้งเวลาเลิกให้อัตโนมัติ)</span><div class="chips" id="iDurs" role="group" aria-labelledby="durLbl"></div></div>
+      <div class="field"><label for="iPlace">สถานที่ / ห้อง (ไม่บังคับ)</label><input id="iPlace" type="text" autocomplete="off"></div>
+      <div class="field"><label for="iNote">หมายเหตุ (ไม่บังคับ)</label><input id="iNote" type="text" autocomplete="off"></div>
+      <div class="field wide"><span class="lbl" id="colLbl">สี</span><div class="swatches" id="iSw" role="group" aria-labelledby="colLbl"></div></div>
+    </div>
+    <p class="hint" id="iSeriesHint" style="margin:12px 0 0" hidden>รายการที่ซ้ำทุกสัปดาห์ แก้ไขหรือลบแล้วมีผลกับทุกสัปดาห์</p>
+    <div class="err" id="iErr" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="iSave">บันทึก</button>
+      <button type="button" class="btn" id="iCancel">ยกเลิก</button>
+      <button type="button" class="btn danger" id="iDel" hidden>ลบรายการนี้</button>
+    </div>
+  </section>
+
+  <!-- TASK FORM -->
+  <section class="panel" id="taskPanel" hidden aria-labelledby="taskTitle">
+    <h2 id="taskTitle">งานใหม่</h2>
+    <div class="form">
+      <div class="field wide"><label for="tTitle">ชื่องาน</label><input id="tTitle" type="text" autocomplete="off" placeholder="เช่น ส่งรายงานวิชาสถิติ"></div>
+      <div class="field wide"><span class="lbl" id="priLbl">ความสำคัญ</span><div class="chips" id="tPri" role="group" aria-labelledby="priLbl"></div></div>
+      <div class="field wide"><span class="lbl" id="dueLbl">กำหนดเสร็จ</span><div class="chips" id="tQuick" role="group" aria-labelledby="dueLbl"></div></div>
+      <div class="field"><label for="tDue">วันที่กำหนดเสร็จ</label><input id="tDue" type="date"></div>
+      <div class="field"><label id="tTLbl">เวลา (ไม่ระบุก็ได้)</label><div class="tpick" role="group" aria-labelledby="tTLbl"><select id="tH" aria-label="ชั่วโมงที่ต้องเสร็จ"></select><span aria-hidden="true">:</span><select id="tM" aria-label="นาทีที่ต้องเสร็จ"></select></div></div>
+      <div class="field wide"><label for="tNote">หมายเหตุ (ไม่บังคับ)</label><input id="tNote" type="text" autocomplete="off"></div>
+    </div>
+    <div class="err" id="tErr" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="tSave">บันทึก</button>
+      <button type="button" class="btn" id="tCancel">ยกเลิก</button>
+      <button type="button" class="btn danger" id="tDel" hidden>ลบงานนี้</button>
+    </div>
+  </section>
+
   <!-- WEEK -->
   <section class="stack" id="viewWeek">
     <div class="bar">
@@ -355,53 +403,6 @@ header .stats { opacity: .9; }
     <img id="imgOut" alt="ตัวอย่างรูปภาพที่สร้าง" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px">
   </section>
 
-  <!-- ITEM FORM -->
-  <section class="panel" id="itemPanel" hidden aria-labelledby="itemTitle">
-    <h2 id="itemTitle">เพิ่มรายการ</h2>
-    <div class="form">
-      <div class="field wide"><label for="iTitle">ชื่อรายการ</label><input id="iTitle" type="text" autocomplete="off" placeholder="เช่น แคลคูลัส 1, กะเช้าร้านกาแฟ, สอบกลางภาค"></div>
-      <div class="field"><label for="iCat">ประเภท</label><select id="iCat"></select></div>
-      <div class="field"><label for="iRepeat">การซ้ำ</label>
-        <select id="iRepeat"><option value="none">ไม่ซ้ำ (วันเดียว)</option><option value="weekly">ทุกสัปดาห์</option></select></div>
-      <div class="field" id="fDate"><label for="iDate">วันที่</label><input id="iDate" type="date"></div>
-      <div class="field" id="fDow"><label for="iDow">ทุกวัน</label><select id="iDow"></select></div>
-      <div class="field" id="fFrom"><label for="iFrom">ตั้งแต่วันที่ (ไม่ใส่ก็ได้)</label><input id="iFrom" type="date"></div>
-      <div class="field" id="fUntil"><label for="iUntil">ถึงวันที่ (ไม่ใส่ก็ได้)</label><input id="iUntil" type="date"></div>
-      <div class="field wide"><label class="chk"><input type="checkbox" id="iAll"> ทั้งวัน (ไม่ระบุเวลา)</label></div>
-      <div class="field" id="fSt"><label id="stLbl">เวลาเริ่ม</label><div class="tpick" role="group" aria-labelledby="stLbl"><select id="iSH" aria-label="ชั่วโมงที่เริ่ม"></select><span aria-hidden="true">:</span><select id="iSM" aria-label="นาทีที่เริ่ม"></select></div></div>
-      <div class="field" id="fEn"><label id="enLbl">เวลาเลิก</label><div class="tpick" role="group" aria-labelledby="enLbl"><select id="iEH" aria-label="ชั่วโมงที่เลิก"></select><span aria-hidden="true">:</span><select id="iEM" aria-label="นาทีที่เลิก"></select></div></div>
-      <div class="field wide" id="fDur"><span class="lbl" id="durLbl">ทำงานนานเท่าไร (แตะเพื่อตั้งเวลาเลิกให้อัตโนมัติ)</span><div class="chips" id="iDurs" role="group" aria-labelledby="durLbl"></div></div>
-      <div class="field"><label for="iPlace">สถานที่ / ห้อง (ไม่บังคับ)</label><input id="iPlace" type="text" autocomplete="off"></div>
-      <div class="field"><label for="iNote">หมายเหตุ (ไม่บังคับ)</label><input id="iNote" type="text" autocomplete="off"></div>
-      <div class="field wide"><span class="lbl" id="colLbl">สี</span><div class="swatches" id="iSw" role="group" aria-labelledby="colLbl"></div></div>
-    </div>
-    <p class="hint" id="iSeriesHint" style="margin:12px 0 0" hidden>รายการที่ซ้ำทุกสัปดาห์ แก้ไขหรือลบแล้วมีผลกับทุกสัปดาห์</p>
-    <div class="err" id="iErr" role="alert"></div>
-    <div class="actions">
-      <button type="button" class="btn primary" id="iSave">บันทึก</button>
-      <button type="button" class="btn" id="iCancel">ยกเลิก</button>
-      <button type="button" class="btn danger" id="iDel" hidden>ลบรายการนี้</button>
-    </div>
-  </section>
-
-  <!-- TASK FORM -->
-  <section class="panel" id="taskPanel" hidden aria-labelledby="taskTitle">
-    <h2 id="taskTitle">งานใหม่</h2>
-    <div class="form">
-      <div class="field wide"><label for="tTitle">ชื่องาน</label><input id="tTitle" type="text" autocomplete="off" placeholder="เช่น ส่งรายงานวิชาสถิติ"></div>
-      <div class="field wide"><span class="lbl" id="priLbl">ความสำคัญ</span><div class="chips" id="tPri" role="group" aria-labelledby="priLbl"></div></div>
-      <div class="field wide"><span class="lbl" id="dueLbl">กำหนดเสร็จ</span><div class="chips" id="tQuick" role="group" aria-labelledby="dueLbl"></div></div>
-      <div class="field"><label for="tDue">วันที่กำหนดเสร็จ</label><input id="tDue" type="date"></div>
-      <div class="field"><label id="tTLbl">เวลา (ไม่ระบุก็ได้)</label><div class="tpick" role="group" aria-labelledby="tTLbl"><select id="tH" aria-label="ชั่วโมงที่ต้องเสร็จ"></select><span aria-hidden="true">:</span><select id="tM" aria-label="นาทีที่ต้องเสร็จ"></select></div></div>
-      <div class="field wide"><label for="tNote">หมายเหตุ (ไม่บังคับ)</label><input id="tNote" type="text" autocomplete="off"></div>
-    </div>
-    <div class="err" id="tErr" role="alert"></div>
-    <div class="actions">
-      <button type="button" class="btn primary" id="tSave">บันทึก</button>
-      <button type="button" class="btn" id="tCancel">ยกเลิก</button>
-      <button type="button" class="btn danger" id="tDel" hidden>ลบงานนี้</button>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -523,23 +524,22 @@ header .stats { opacity: .9; }
     var s = norm({ items: items, tasks: tasks, set: { mode: 'iso' }, sample: true });
     return s;
   }
+  // only brings over data typed into the earlier planner.html page (never the separate class timetable)
   function migrateOld() {
     try {
-      var raw = localStorage.getItem(OLD); if (!raw) return null;
-      var p = JSON.parse(raw); if (!p || !Array.isArray(p.classes) || !p.classes.length) return null;
-      if (p.isSample === true) return null;
-      var items = p.classes.map(function (c) {
-        return { title: c && c.name, cat: 'class', c: c && c.c, repeat: 'weekly', dow: c && c.day, s: c && c.s, e: c && c.e, place: c && c.room, note: [c && c.code, c && c.teacher].filter(Boolean).join(' · ') };
-      });
-      var s = norm({ items: items, tasks: [], set: {}, sample: false });
-      return s.items.length ? s : null;
+      var rw = localStorage.getItem('planner-v1'), w = rw ? JSON.parse(rw) : null;
+      if (!w || w.sample === true) return null;
+      var m = norm({ items: w.items, tasks: w.tasks, set: w.set, sample: false });
+      return m.items.length || m.tasks.length ? m : null;
     } catch (e) { return null; }
   }
-  var S;
+  var S, migrated = false;
   try { var raw0 = localStorage.getItem(KEY); if (raw0) S = norm(JSON.parse(raw0)); } catch (e) {}
-  if (!S) S = migrateOld() || seed();
-  var migrated = !localStorage_has(KEY) && S && !S.sample && S.items.length > 0;
-  function localStorage_has(k) { try { return localStorage.getItem(k) != null; } catch (e) { return false; } }
+  if (!S || S.sample) {
+    var mg = migrateOld();
+    if (mg) { S = mg; migrated = true; }
+    else if (!S) S = seed();
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function setStatus(t) { $('status').textContent = t; }
 
@@ -879,7 +879,7 @@ header .stats { opacity: .9; }
     editItem = it ? it.id : null; delArmed = false; $('iDel').textContent = 'ลบรายการนี้'; colorTouched = !!it;
     $('itemTitle').textContent = it ? 'แก้ไขรายการ' : 'เพิ่มรายการ';
     var d = it || preset || {};
-    $('iTitle').value = d.title || ''; $('iCat').value = d.cat || (it ? it.cat : 'event');
+    $('iTitle').value = d.title || ''; $('iCat').value = d.cat || (it ? it.cat : 'work');
     $('iRepeat').value = d.repeat || 'none';
     $('iDate').value = d.date || iso(today());
     $('iDow').value = String(d.dow || dowOf(parseISO($('iDate').value) || today()));
@@ -1129,7 +1129,7 @@ header .stats { opacity: .9; }
 
 
   render();
-  if (migrated) setStatus('นำเข้ามาให้แล้ว (' + S.items.length + ' รายการ เป็นรายการซ้ำทุกสัปดาห์)');
+  if (migrated) setStatus('นำข้อมูลจากหน้าแพลนเนอร์เดิมเข้ามาให้แล้ว: ' + S.items.length + ' รายการ และ ' + S.tasks.length + ' งาน');
   save();
 })();
 </script>
